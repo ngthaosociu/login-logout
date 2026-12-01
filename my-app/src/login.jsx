@@ -1,6 +1,66 @@
+import { useState } from "react";
+import Home from "./home";
 import "./login.css";
 
 function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLogin, setIsLogin] = useState(false);
+
+  const accounts = [
+    {
+      id: 1,
+      username: "admin",
+      password: "admin123",
+      fullName: "Administrator",
+      role: "Admin"
+    },
+    {
+      id: 2,
+      username: "user",
+      password: "user123",
+      fullName: "User",
+      role: "User"
+    }
+  ];
+
+  function handleLogin(e) {
+    e.preventDefault();
+
+    const account = accounts.find(
+      (a) => a.username === username.trim() &&
+             a.password === password
+    );
+
+    if (account) {
+      alert(
+        "Username: " + account.username +
+        "\nPassword: " + account.password
+      );
+
+      setUsername(account.username);
+      setPassword("");
+      setIsLogin(true);
+    } else {
+      alert("Invalid username or password!");
+    }
+  }
+
+  function handleLogout() {
+    setIsLogin(false);
+    setUsername("");
+    setPassword("");
+  }
+
+  if (isLogin) {
+    return (
+      <Home
+        username={username}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
   return (
     <div className="container">
       <div className="sidebar">
@@ -29,29 +89,38 @@ function Login() {
           <div className="login-card">
             <h1>Sign in</h1>
 
-            <div className="form-group">
-              <label htmlFor="username">Username</label>
+            <form onSubmit={handleLogin}>
+              <div className="form-group">
+                <label>Username</label>
 
-              <input
-                id="username"
-                type="text"
-                placeholder="Enter your username"
-              />
-            </div>
+                <input
+                  type="text"
+                  placeholder="Enter your username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                />
+              </div>
 
-            <div className="form-group">
-              <label htmlFor="password">Password</label>
+              <div className="form-group">
+                <label>Password</label>
 
-              <input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-              />
-            </div>
+                <input
+                  type="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
 
-            <button type="button" className="login-button">
-              Sign in
-            </button>
+              <button
+                type="submit"
+                className="login-button"
+              >
+                Sign in
+              </button>
+            </form>
           </div>
         </div>
       </div>

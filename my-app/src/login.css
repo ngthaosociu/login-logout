@@ -169,3 +169,10 @@
     padding: 25px;
   }
 }
+
+.login-card p {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 24px;
+  color: #10243b;
+}

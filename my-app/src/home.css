@@ -1,0 +1,90 @@
+.home-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.home-sidebar {
+  width: 22%;
+  background-color: #10243b;
+  color: white;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-sidebar h3 {
+  font-size: 18px;
+}
+
+.home-sidebar h3 span {
+  color: #ffbf47;
+}
+
+.home-menu {
+  margin-top: 40px;
+  flex: 1;
+}
+
+.home-menu p {
+  padding: 15px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.home-menu p:hover {
+  background-color: #1c3956;
+}
+
+.home-footer {
+  border-top: 1px solid #ffffff20;
+  padding-top: 24px;
+  font-size: 13px;
+  color: #b5c6da;
+}
+
+.home-main {
+  flex: 1;
+  min-width: 0;
+  background-color: #edf2f8;
+}
+
+.home-header {
+  height: 58px;
+  background-color: white;
+  border-bottom: 2px solid #75aaf0;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-account {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-account button {
+  background-color: #10243b;
+  color: #ffbf47;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.home-account button:hover {
+  background-color: #1c3956;
+}
+
+.home-content {
+  padding: 32px;
+  color: #10243b;
+}
+
+.home-content h1 {
+  font-size: 32px;
+}
