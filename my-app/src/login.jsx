@@ -1,4 +1,5 @@
 import { useState } from "react";
+import accounts from "./account";
 import Layout from "./layout";
 import "./login.css";
 
@@ -6,23 +7,6 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(false);
-
-  const accounts = [
-    {
-      id: 1,
-      username: "admin",
-      password: "admin123",
-      fullName: "Administrator",
-      role: "Admin"
-    },
-    {
-      id: 2,
-      username: "user",
-      password: "user123",
-      fullName: "User",
-      role: "User"
-    }
-  ];
 
   function handleLogin(e) {
     e.preventDefault();
@@ -53,13 +37,13 @@ function Login() {
   }
 
   if (isLogin) {
-  return (
-    <Layout
-      username={username}
-      onLogout={handleLogout}
-    />
-  );
-}
+    return (
+      <Layout
+        username={username}
+        onLogout={handleLogout}
+      />
+    );
+  }
 
   return (
     <div className="container">
