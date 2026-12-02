@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Home from "./home";
+import Layout from "./layout";
 import "./login.css";
 
 function Login() {
@@ -53,13 +53,13 @@ function Login() {
   }
 
   if (isLogin) {
-    return (
-      <Home
-        username={username}
-        onLogout={handleLogout}
-      />
-    );
-  }
+  return (
+    <Layout
+      username={username}
+      onLogout={handleLogout}
+    />
+  );
+}
 
   return (
     <div className="container">

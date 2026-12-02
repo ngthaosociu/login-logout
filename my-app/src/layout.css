@@ -1,0 +1,121 @@
+.layout-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.home-sidebar {
+  width: 22%;
+  background-color: #10243b;
+  color: white;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-logo {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.home-logo h3 {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.home-logo span {
+  color: #ffbf47;
+}
+
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.home-menu button {
+  width: 100%;
+  padding: 16px;
+  background-color: transparent;
+  color: #b5c6da;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home-menu button:hover {
+  background-color: #1c3956;
+  color: white;
+}
+
+.home-menu button.active {
+  background-color: #1c3956;
+  color: #ffbf47;
+  border-left: 3px solid #ffbf47;
+  font-weight: bold;
+}
+
+.home-footer {
+  border-top: 1px solid #ffffff20;
+  padding-top: 24px;
+  font-size: 13px;
+  color: #b5c6da;
+}
+
+.home-main {
+  flex: 1;
+  min-width: 0;
+  background-color: #edf2f8;
+}
+
+.home-header {
+  height: 58px;
+  background-color: white;
+  border-bottom: 2px solid #75aaf0;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #10243b;
+}
+
+.home-account {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-account button {
+  padding: 10px 20px;
+  background-color: #10243b;
+  color: #ffbf47;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.home-account button:hover {
+  background-color: #1c3956;
+}
+
+.home-content {
+  padding: 32px;
+  color: #10243b;
+}
+
+.home-content h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.home-content p {
+  font-size: 18px;
+}
