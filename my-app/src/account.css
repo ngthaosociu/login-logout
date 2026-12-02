@@ -1,0 +1,57 @@
+.accounts-container {
+  width: 100%;
+  color: #10243b;
+}
+
+.accounts-container h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border: 1px solid #d5dfed;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.accounts-table th {
+  background-color: #10243b;
+  color: #ffbf47;
+  padding: 16px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.accounts-table td {
+  padding: 16px;
+  border-bottom: 1px solid #d5dfed;
+  font-size: 15px;
+  color: #10243b;
+}
+
+.accounts-table tbody tr:hover {
+  background-color: #f0f5fc;
+}
+
+.accounts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.role-admin {
+  color: #b45309;
+  background-color: #fef3c7;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.role-user {
+  color: #2563eb;
+  background-color: #dbeafe;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+}

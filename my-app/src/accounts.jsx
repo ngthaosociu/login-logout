@@ -1,31 +1,42 @@
-import accounts from "./account";
+import accounts from "./account.js";
+import "./account.css";
 
 function Accounts() {
   return (
-    <div>
+    <div className="accounts-container">
       <h1>Accounts</h1>
 
-      <table>
+      <table className="accounts-table">
         <thead>
-            <tr>
+          <tr>
             <th>ID</th>
             <th>Username</th>
             <th>Full Name</th>
             <th>Role</th>
-            </tr>
+          </tr>
         </thead>
-      </table>
 
-      <tbody>
-        {accounts.map((account) => (
+        <tbody>
+          {accounts.map((account) => (
             <tr key={account.id}>
-                <td>{account.id}</td>
-                <td>{account.username}</td>
-                <td>{account.fullName}</td>
-                <td>{account.role}</td>
+              <td>{account.id}</td>
+              <td>{account.username}</td>
+              <td>{account.fullName}</td>
+              <td>
+                <span
+                  className={
+                    account.role === "Admin"
+                      ? "role-admin"
+                      : "role-user"
+                  }
+                >
+                  {account.role}
+                </span>
+              </td>
             </tr>
-        ))}
-      </tbody>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
