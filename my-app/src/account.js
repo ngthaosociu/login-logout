@@ -20,15 +20,22 @@ const firstNames = [
 ];
 
 const totalAccount = 100;
-const totalAdmin = 5;
+const totalAdmin = 6;
 const totalManager = 20;
 
 function randomItem(array) {
     return array[Math.floor(Math.random() * array.length)];
 }
 
-function randomId() {
-    return Math.floor(Math.random() * totalAccount) + 1;
+function randomId(array) {
+    const index = Math.floor(Math.random() * array.length);
+    const id = array[index];
+
+    array.splice(index, 1);
+
+    a=a+1;
+
+    return id;
 }
 
 function randomFullName() {
@@ -43,24 +50,23 @@ function randomFullName() {
     return fullName;
 }
 
+var a = 0;
+
 function createAccounts() {
     const adminIds = [1];
     const managerIds = [];
 
-    while (adminIds.length < totalAdmin) {
-        const id = randomId();
+    const availableIds = Array.from(
+        { length: totalAccount - 1 },
+        (_, index) => index + 2
+    );
 
-        if (!adminIds.includes(id)) {
-            adminIds.push(id);
-        }
+    for (let i = 1; i < totalAdmin; i++) {
+        adminIds.push(randomId(availableIds));
     }
 
-    while (managerIds.length < totalManager) {
-        const id = randomId();
-
-        if (!adminIds.includes(id) && !managerIds.includes(id)) {
-            managerIds.push(id);
-        }
+    for (let i = 0; i < totalManager; i++) {
+        managerIds.push(randomId(availableIds));
     }
 
     const accounts = Array.from({ length: totalAccount }, (_, index) => {
@@ -98,6 +104,8 @@ function createAccounts() {
             role: role
         };
     });
+
+    alert("Da chay "+a);
 
     return accounts;
 }
