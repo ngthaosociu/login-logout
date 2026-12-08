@@ -1,57 +1,65 @@
 .accounts-container {
-  width: 100%;
-  color: #10243b;
+    padding: 24px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.accounts-container h1 {
-  font-size: 32px;
-  margin-bottom: 24px;
+.accounts-container h2 {
+    margin-bottom: 24px;
+    color: #10243b;
 }
 
 .accounts-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border: 1px solid #d5dfed;
-  border-radius: 8px;
-  overflow: hidden;
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
 }
 
 .accounts-table th {
-  background-color: #10243b;
-  color: #ffbf47;
-  padding: 16px;
-  text-align: left;
-  font-size: 16px;
+    background: #10243b;
+    color: white;
+    text-align: left;
 }
 
+.accounts-table th,
 .accounts-table td {
-  padding: 16px;
-  border-bottom: 1px solid #d5dfed;
-  font-size: 15px;
-  color: #10243b;
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .accounts-table tbody tr:hover {
-  background-color: #f0f5fc;
+    background: #f1f5f9;
 }
 
-.accounts-table tbody tr:last-child td {
-  border-bottom: none;
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
 }
 
-.role-admin {
-  color: #b45309;
-  background-color: #fef3c7;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: bold;
+.pagination button {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    background: white;
+    color: #10243b;
+    cursor: pointer;
 }
 
-.role-user {
-  color: #2563eb;
-  background-color: #dbeafe;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: bold;
+.pagination button:hover {
+    background: #e2e8f0;
+}
+
+.pagination button.active {
+    background: #10243b;
+    color: white;
+    border-color: #10243b;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
