@@ -23,104 +23,101 @@ const totalAccount = 100;
 const totalAdmin = 5;
 const totalManager = 20;
 
-function randomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
-
-function randomId(array) {
-    const index = Math.floor(Math.random() * array.length);
-    const id = array[index];
-
-    array.splice(index, 1);
-
-    return id;
-}
-
-function randomFullName() {
-    let fullName;
-
-    if (Math.random() < 0.5) {
-        fullName = `${randomItem(lastNames)} ${randomItem(middleNames)} ${randomItem(firstNames)}`;
-    } else {
-        fullName = `${randomItem(lastNames)} ${randomItem(middleNames)} ${randomItem(middleNames)} ${randomItem(firstNames)}`;
-    }
-
-    return fullName;
-}
-
-function createAccounts() {
-    const adminIds = [1];
-    const managerIds = [];
-
-    const availableIds = Array.from(
-        { length: totalAccount - 1 },
-        (_, index) => index + 2
-    );
-
-    for (let i = 1; i < totalAdmin; i++) {
-        adminIds.push(randomId(availableIds));
-    }
-
-    for (let i = 0; i < totalManager; i++) {
-        managerIds.push(randomId(availableIds));
-    }
-
-    const accounts = Array.from(
-        { length: totalAccount },
-        (_, index) => {
-            const id = index + 1;
-
-            if (id === 1) {
-                return {
-                    id: 1,
-                    username: "admin",
-                    fullName: "Nguyễn Văn An",
-                    password: "admin123",
-                    role: "Admin"
-                };
-            }
-
-            let role = "User";
-            let username = `user${id}`;
-            let password = `user${id}123`;
-
-            if (adminIds.includes(id)) {
-                role = "Admin";
-                username = `admin${id}`;
-                password = `admin${id}123`;
-            } else if (managerIds.includes(id)) {
-                role = "Manager";
-                username = `manager${id}`;
-                password = `manager${id}123`;
-            }
-
-            return {
-                id: id,
-                username: username,
-                fullName: randomFullName(),
-                password: password,
-                role: role
-            };
+function randomAll() {
+    const accounts = [
+        {
+            id: 1,
+            username: "admin",
+            fullName: "Nguyễn Văn An",
+            password: "admin123",
+            role: "Admin"
         }
-    );
+    ];
+
+    let remainingAdmin = totalAdmin - 1;
+    let remainingManager = totalManager;
+
+    const nameVariants =
+        lastNames.length *
+        middleNames.length *
+        middleNames.length *
+        firstNames.length * 2;
+
+    for (let id = 2; id <= totalAccount; id++) {
+        const remaining = totalAccount - id + 1;
+
+        let random = Math.floor(
+            Math.random() * remaining * nameVariants
+        );
+
+        const roleIndex = random % remaining;
+        random = Math.floor(random / remaining);
+
+        let role = "User";
+
+        if (roleIndex < remainingAdmin) {
+            role = "Admin";
+            remainingAdmin--;
+        } else if (
+            roleIndex < remainingAdmin + remainingManager
+        ) {
+            role = "Manager";
+            remainingManager--;
+        }
+
+        const lastName =
+            lastNames[random % lastNames.length];
+
+        random = Math.floor(random / lastNames.length);
+
+        const middleName =
+            middleNames[random % middleNames.length];
+
+        random = Math.floor(random / middleNames.length);
+
+        const secondMiddleName =
+            middleNames[random % middleNames.length];
+
+        random = Math.floor(random / middleNames.length);
+
+        const firstName =
+            firstNames[random % firstNames.length];
+
+        random = Math.floor(random / firstNames.length);
+
+        let fullName;
+
+        if (random % 2 === 0) {
+            fullName = `${lastName} ${middleName} ${firstName}`;
+        } else {
+            fullName = `${lastName} ${middleName} ${secondMiddleName} ${firstName}`;
+        }
+
+        const username = role.toLowerCase() + id;
+        const password = username + "123";
+
+        accounts.push({
+            id,
+            username,
+            fullName,
+            password,
+            role
+        });
+    }
 
     return accounts;
 }
 
-function randomAll() {
-    const savedAccounts = localStorage.getItem("accounts");
+let accounts;
 
-    if (savedAccounts) {
-        return JSON.parse(savedAccounts);
-    }
+const savedAccounts = localStorage.getItem("accounts");
 
-    const accounts = createAccounts();
+if (savedAccounts) {
+    accounts = JSON.parse(savedAccounts);
+} else {
+    accounts = randomAll();
 
     localStorage.setItem("accounts", JSON.stringify(accounts));
-
-    return accounts;
 }
-
-const accounts = randomAll();
 
 export default accounts;
