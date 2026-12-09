@@ -75,8 +75,6 @@ function Accounts() {
                 </button>
             </div>
 
-            <p>Total accounts: {filteredAccounts.length}</p>
-
             <table className="accounts-table">
                 <thead>
                     <tr>
