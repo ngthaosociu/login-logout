@@ -4,27 +4,68 @@ import "./account.css";
 
 function Accounts() {
     const [searchName, setSearchName] = useState("");
-    const [searchRole, setSearchRole] = useState("All");
+    const [searchRoles, setSearchRoles] = useState([]);
+
+    const [filteredAccounts, setFilteredAccounts] =
+        useState(accounts);
+
     const [currentPage, setCurrentPage] = useState(1);
 
     const accountsPerPage = 10;
 
-    const filteredAccounts = accounts.filter((account) => {
-        const matchName = account.fullName
-            .toLowerCase()
-            .includes(searchName.toLowerCase().trim());
+    function handleName(e) {
+        setSearchName(e.target.value);
+    }
 
-        const matchRole =
-            searchRole === "All" || account.role === searchRole;
+    function handleRole(e) {
+        const role = e.target.value;
 
-        return matchName && matchRole;
-    });
+        if (e.target.checked) {
+            setSearchRoles([...searchRoles, role]);
+        } else {
+            setSearchRoles(
+                searchRoles.filter((item) => item !== role)
+            );
+        }
+    }
+
+    function handleSearch(e) {
+        e.preventDefault();
+
+        const result = accounts.filter((account) => {
+            const matchName = account.fullName
+                .toLowerCase()
+                .includes(searchName.toLowerCase().trim());
+
+            const matchRole =
+                searchRoles.length === 0 ||
+                searchRoles.includes(account.role);
+
+            return matchName && matchRole;
+        });
+
+        setFilteredAccounts(result);
+        setCurrentPage(1);
+    }
+
+    function handleReset() {
+        setSearchName("");
+        setSearchRoles([]);
+        setFilteredAccounts(accounts);
+        setCurrentPage(1);
+    }
+
+    function formatDate(date) {
+        return date.split("-").reverse().join("/");
+    }
 
     const totalPages = Math.ceil(
         filteredAccounts.length / accountsPerPage
     );
 
-    const firstIndex = (currentPage - 1) * accountsPerPage;
+    const firstIndex =
+        (currentPage - 1) * accountsPerPage;
+
     const lastIndex = firstIndex + accountsPerPage;
 
     const currentAccounts = filteredAccounts.slice(
@@ -32,27 +73,14 @@ function Accounts() {
         lastIndex
     );
 
-    function handleName(e) {
-        setSearchName(e.target.value);
-        setCurrentPage(1);
-    }
-
-    function handleRole(e) {
-        setSearchRole(e.target.value);
-        setCurrentPage(1);
-    }
-
-    function handleReset() {
-        setSearchName("");
-        setSearchRole("All");
-        setCurrentPage(1);
-    }
-
     return (
         <div className="accounts-container">
             <h2>Accounts</h2>
 
-            <div className="filter-container">
+            <form
+                className="filter-container"
+                onSubmit={handleSearch}
+            >
                 <input
                     type="text"
                     placeholder="Search by name..."
@@ -60,20 +88,49 @@ function Accounts() {
                     onChange={handleName}
                 />
 
-                <select
-                    value={searchRole}
-                    onChange={handleRole}
-                >
-                    <option value="All">All roles</option>
-                    <option value="Admin">Admin</option>
-                    <option value="Manager">Manager</option>
-                    <option value="User">User</option>
-                </select>
+                <div className="role-filter">
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Admin"
+                            checked={searchRoles.includes("Admin")}
+                            onChange={handleRole}
+                        />
+                        Admin
+                    </label>
 
-                <button onClick={handleReset}>
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Manager"
+                            checked={searchRoles.includes("Manager")}
+                            onChange={handleRole}
+                        />
+                        Manager
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="User"
+                            checked={searchRoles.includes("User")}
+                            onChange={handleRole}
+                        />
+                        User
+                    </label>
+                </div>
+
+                <button type="submit">
+                    Search
+                </button>
+
+                <button
+                    type="button"
+                    onClick={handleReset}
+                >
                     Reset
                 </button>
-            </div>
+            </form>
 
             <table className="accounts-table">
                 <thead>
@@ -81,6 +138,7 @@ function Accounts() {
                         <th>ID</th>
                         <th>Username</th>
                         <th>Full Name</th>
+                        <th>Date of Birth</th>
                         <th>Password</th>
                         <th>Role</th>
                     </tr>
@@ -92,6 +150,9 @@ function Accounts() {
                             <td>{account.id}</td>
                             <td>{account.username}</td>
                             <td>{account.fullName}</td>
+                            <td>
+                                {formatDate(account.birthDate)}
+                            </td>
                             <td>{account.password}</td>
                             <td>{account.role}</td>
                         </tr>
@@ -99,7 +160,7 @@ function Accounts() {
 
                     {currentAccounts.length === 0 && (
                         <tr>
-                            <td colSpan="5">
+                            <td colSpan="6">
                                 No accounts found
                             </td>
                         </tr>
@@ -118,9 +179,24 @@ function Accounts() {
                         Previous
                     </button>
 
-                    <span>
-                        {currentPage} / {totalPages}
-                    </span>
+                    {Array.from(
+                        { length: totalPages },
+                        (_, index) => (
+                            <button
+                                key={index}
+                                className={
+                                    currentPage === index + 1
+                                        ? "active"
+                                        : ""
+                                }
+                                onClick={() =>
+                                    setCurrentPage(index + 1)
+                                }
+                            >
+                                {index + 1}
+                            </button>
+                        )
+                    )}
 
                     <button
                         disabled={currentPage === totalPages}

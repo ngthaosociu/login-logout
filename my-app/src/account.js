@@ -23,12 +23,18 @@ const totalAccount = 100;
 const totalAdmin = 5;
 const totalManager = 20;
 
+const startDate = Date.UTC(1980, 0, 1);
+const endDate = Date.UTC(2009, 0, 1);
+const oneDay = 24 * 60 * 60 * 1000;
+const totalDays = (endDate - startDate) / oneDay;
+
 function randomAll() {
     const accounts = [
         {
             id: 1,
             username: "admin",
             fullName: "Nguyễn Văn An",
+            birthDate: "2000-05-15",
             password: "admin123",
             role: "Admin"
         }
@@ -47,7 +53,7 @@ function randomAll() {
         const remaining = totalAccount - id + 1;
 
         let random = Math.floor(
-            Math.random() * remaining * nameVariants
+            Math.random() * remaining * nameVariants * totalDays
         );
 
         const roleIndex = random % remaining;
@@ -93,6 +99,12 @@ function randomAll() {
             fullName = `${lastName} ${middleName} ${secondMiddleName} ${firstName}`;
         }
 
+        random = Math.floor(random / 2);
+
+        const birthDate = new Date(
+            startDate + random * oneDay
+        ).toISOString().slice(0, 10);
+
         const username = role.toLowerCase() + id;
         const password = username + "123";
 
@@ -100,6 +112,7 @@ function randomAll() {
             id,
             username,
             fullName,
+            birthDate,
             password,
             role
         });
@@ -114,6 +127,25 @@ const savedAccounts = localStorage.getItem("accounts");
 
 if (savedAccounts) {
     accounts = JSON.parse(savedAccounts);
+
+    accounts.forEach((account) => {
+        if (!account.birthDate) {
+            if (account.id === 1) {
+                account.birthDate = "2000-05-15";
+            } else {
+                const randomDay = Math.floor(
+                    Math.random() * totalDays
+                );
+
+                account.birthDate = new Date(
+                    startDate + randomDay * oneDay
+                ).toISOString().slice(0, 10);
+            }
+        }
+    });
+
+    localStorage.setItem("accounts", JSON.stringify(accounts));
+
 } else {
     accounts = randomAll();
 
