@@ -4,10 +4,13 @@ import "./account.css";
 
 function Accounts() {
     const [searchName, setSearchName] = useState("");
+    const [birthDay, setBirthDay] = useState("");
+    const [birthMonth, setBirthMonth] = useState("");
+    const [birthYear, setBirthYear] = useState("");
     const [searchRoles, setSearchRoles] = useState([]);
 
-    const [filteredAccounts, setFilteredAccounts] =
-        useState(accounts);
+    const [searchResults, setSearchResults] = useState(null);
+    const filteredAccounts = searchResults ?? accounts;
 
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -32,26 +35,35 @@ function Accounts() {
     function handleSearch(e) {
         e.preventDefault();
 
+        const name = searchName.trim().replace(/\s+/g, " ").toLowerCase();
         const result = accounts.filter((account) => {
             const matchName = account.fullName
                 .toLowerCase()
-                .includes(searchName.toLowerCase().trim());
+                .includes(name);
+            const [year, month, day] = account.birthDate.split("-").map(Number);
+            const matchBirthDate =
+                (!birthDay || day === Number(birthDay)) &&
+                (!birthMonth || month === Number(birthMonth)) &&
+                (!birthYear || year === Number(birthYear));
 
             const matchRole =
                 searchRoles.length === 0 ||
                 searchRoles.includes(account.role);
 
-            return matchName && matchRole;
+            return matchName && matchBirthDate && matchRole;
         });
 
-        setFilteredAccounts(result);
+        setSearchResults(result);
         setCurrentPage(1);
     }
 
     function handleReset() {
         setSearchName("");
+        setBirthDay("");
+        setBirthMonth("");
+        setBirthYear("");
         setSearchRoles([]);
-        setFilteredAccounts(accounts);
+        setSearchResults(null);
         setCurrentPage(1);
     }
 
@@ -83,10 +95,33 @@ function Accounts() {
             >
                 <input
                     type="text"
-                    placeholder="Search by name..."
+                    aria-label="Full name"
+                    placeholder="Search by full name..."
                     value={searchName}
                     onChange={handleName}
                 />
+
+                <div className="birth-date-filter" role="group" aria-label="Date of birth">
+                    <span>Date of birth</span>
+                    <input
+                        type="number" min="1" max="31"
+                        aria-label="Day" placeholder="DD"
+                        value={birthDay}
+                        onChange={(e) => setBirthDay(e.target.value)}
+                    />
+                    <input
+                        type="number" min="1" max="12"
+                        aria-label="Month" placeholder="MM"
+                        value={birthMonth}
+                        onChange={(e) => setBirthMonth(e.target.value)}
+                    />
+                    <input
+                        type="number" min="1" max="9999"
+                        aria-label="Year" placeholder="YYYY"
+                        value={birthYear}
+                        onChange={(e) => setBirthYear(e.target.value)}
+                    />
+                </div>
 
                 <div className="role-filter">
                     <label>
@@ -167,6 +202,12 @@ function Accounts() {
                     )}
                 </tbody>
             </table>
+
+            <div className="search-count" role="status">
+                {searchResults !== null && (
+                    <>Accounts found: <strong>{searchResults.length}</strong></>
+                )}
+            </div>
 
             {totalPages > 0 && (
                 <div className="pagination">

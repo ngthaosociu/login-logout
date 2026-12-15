@@ -72,8 +72,34 @@
     flex-wrap: wrap;
 }
 
+.birth-date-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.birth-date-filter input {
+    width: 68px;
+}
+
+.birth-date-filter input:last-child {
+    width: 86px;
+}
+
+.search-count:not(:empty) {
+    margin-top: 14px;
+    text-align: left;
+    font-size: 15px;
+}
+
 .filter-container input[type="text"] {
     width: 250px;
+}
+
+.filter-container input[type="text"],
+.birth-date-filter input {
     padding: 10px 12px;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -81,7 +107,8 @@
     outline: none;
 }
 
-.filter-container input[type="text"]:focus {
+.filter-container input[type="text"]:focus,
+.birth-date-filter input:focus {
     border-color: #10243b;
 }
 
