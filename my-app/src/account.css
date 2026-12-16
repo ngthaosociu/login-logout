@@ -81,11 +81,20 @@
 }
 
 .birth-date-filter input {
-    width: 68px;
+    width: 118px;
 }
 
-.birth-date-filter input:last-child {
-    width: 86px;
+.name-sort {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.name-sort span, .name-sort:hover {
+    color: #ffbf47;
 }
 
 .search-count:not(:empty) {

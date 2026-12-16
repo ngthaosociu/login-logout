@@ -25,95 +25,84 @@ const totalManager = 20;
 
 const startDate = Date.UTC(1980, 0, 1);
 const endDate = Date.UTC(2009, 0, 1);
-const oneDay = 24 * 60 * 60 * 1000;
-const totalDays = (endDate - startDate) / oneDay;
+
+const defaultAccounts = [
+    {
+        id: 1,
+        username: "admin",
+        fullName: "Nguyễn Văn An",
+        birthDate: "2000-05-15",
+        password: "admin123",
+        role: "Admin"
+    },
+    {
+        id: 2,
+        username: "manager",
+        fullName: "Trần Minh Huy",
+        birthDate: "1995-08-20",
+        password: "manager123",
+        role: "Manager"
+    },
+    {
+        id: 3,
+        username: "user",
+        fullName: "Lê Ngọc Mai",
+        birthDate: "2002-03-10",
+        password: "user123",
+        role: "User"
+    }
+];
+
+function randomName(names) {
+    const index = Math.floor(Math.random() * names.length);
+    return names[index];
+}
+
+function randomFullName() {
+    const last = randomName(lastNames);
+    let middle = randomName(middleNames);
+    const first = randomName(firstNames);
+
+    if (Math.random() < 0.5) {
+        middle += " " + randomName(middleNames);
+    }
+
+    return `${last} ${middle} ${first}`;
+}
+
+function randomBirthDate() {
+    const time = startDate + Math.random() * (endDate - startDate);
+    return new Date(time).toISOString().slice(0, 10);
+}
+
+function createRoles() {
+    const totalUser = totalAccount - totalAdmin - totalManager;
+
+    // Ba tài khoản mặc định đã dùng mỗi vai trò một lần.
+    return [
+        ...Array(totalAdmin - 1).fill("Admin"),
+        ...Array(totalManager - 1).fill("Manager"),
+        ...Array(totalUser - 1).fill("User")
+    ];
+}
 
 function randomAll() {
-    const accounts = [
-        {
-            id: 1,
-            username: "admin",
-            fullName: "Nguyễn Văn An",
-            birthDate: "2000-05-15",
-            password: "admin123",
-            role: "Admin"
-        }
-    ];
+    const accounts = [...defaultAccounts];
+    const roles = createRoles();
 
-    let remainingAdmin = totalAdmin - 1;
-    let remainingManager = totalManager;
-
-    const nameVariants =
-        lastNames.length *
-        middleNames.length *
-        middleNames.length *
-        firstNames.length * 2;
-
-    for (let id = 2; id <= totalAccount; id++) {
-        const remaining = totalAccount - id + 1;
-
-        let random = Math.floor(
-            Math.random() * remaining * nameVariants * totalDays
-        );
-
-        const roleIndex = random % remaining;
-        random = Math.floor(random / remaining);
-
-        let role = "User";
-
-        if (roleIndex < remainingAdmin) {
-            role = "Admin";
-            remainingAdmin--;
-        } else if (
-            roleIndex < remainingAdmin + remainingManager
-        ) {
-            role = "Manager";
-            remainingManager--;
-        }
-
-        const lastName =
-            lastNames[random % lastNames.length];
-
-        random = Math.floor(random / lastNames.length);
-
-        const middleName =
-            middleNames[random % middleNames.length];
-
-        random = Math.floor(random / middleNames.length);
-
-        const secondMiddleName =
-            middleNames[random % middleNames.length];
-
-        random = Math.floor(random / middleNames.length);
-
-        const firstName =
-            firstNames[random % firstNames.length];
-
-        random = Math.floor(random / firstNames.length);
-
-        let fullName;
-
-        if (random % 2 === 0) {
-            fullName = `${lastName} ${middleName} ${firstName}`;
-        } else {
-            fullName = `${lastName} ${middleName} ${secondMiddleName} ${firstName}`;
-        }
-
-        random = Math.floor(random / 2);
-
-        const birthDate = new Date(
-            startDate + random * oneDay
-        ).toISOString().slice(0, 10);
+    for (let id = defaultAccounts.length + 1; id <= totalAccount; id++) {
+        // Chọn một vai trò và xóa nó khỏi danh sách còn lại.
+        const index = Math.floor(Math.random() * roles.length);
+        const role = roles[index];
+        roles.splice(index, 1);
 
         const username = role.toLowerCase() + id;
-        const password = username + "123";
-
         accounts.push({
             id,
             username,
-            fullName,
-            birthDate,
-            password,
+            fullName: randomFullName(),
+            birthDate: randomBirthDate(),
+            password: username + "123",
             role
         });
     }
@@ -128,28 +117,30 @@ const savedAccounts = localStorage.getItem("accounts");
 if (savedAccounts) {
     accounts = JSON.parse(savedAccounts);
 
-    accounts.forEach((account) => {
-        if (!account.birthDate) {
-            if (account.id === 1) {
-                account.birthDate = "2000-05-15";
-            } else {
-                const randomDay = Math.floor(
-                    Math.random() * totalDays
-                );
-
-                account.birthDate = new Date(
-                    startDate + randomDay * oneDay
-                ).toISOString().slice(0, 10);
+    // Đổi vai trò trong dữ liệu mẫu cũ để giữ nguyên số lượng từng nhóm.
+    defaultAccounts.forEach((item, index) => {
+        const old = accounts[index];
+        if (old && old.role !== item.role) {
+            const other = accounts.find((account, i) =>
+                i > index && account.role === item.role
+            );
+            if (other) {
+                other.role = old.role;
+                other.username = other.role.toLowerCase() + other.id;
+                other.password = other.username + "123";
             }
         }
+        accounts[index] = item;
     });
 
-    localStorage.setItem("accounts", JSON.stringify(accounts));
-
+    accounts.forEach((account) => {
+        if (!account.birthDate) {
+            account.birthDate = randomBirthDate();
+        }
+    });
 } else {
     accounts = randomAll();
-
-    localStorage.setItem("accounts", JSON.stringify(accounts));
 }
 
+localStorage.setItem("accounts", JSON.stringify(accounts));
 export default accounts;
