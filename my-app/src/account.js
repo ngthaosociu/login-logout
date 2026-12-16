@@ -78,7 +78,6 @@ function randomBirthDate() {
 function createRoles() {
     const totalUser = totalAccount - totalAdmin - totalManager;
 
-    // Ba tài khoản mặc định đã dùng mỗi vai trò một lần.
     return [
         ...Array(totalAdmin - 1).fill("Admin"),
         ...Array(totalManager - 1).fill("Manager"),
@@ -91,7 +90,6 @@ function randomAll() {
     const roles = createRoles();
 
     for (let id = defaultAccounts.length + 1; id <= totalAccount; id++) {
-        // Chọn một vai trò và xóa nó khỏi danh sách còn lại.
         const index = Math.floor(Math.random() * roles.length);
         const role = roles[index];
         roles.splice(index, 1);
@@ -117,7 +115,6 @@ const savedAccounts = localStorage.getItem("accounts");
 if (savedAccounts) {
     accounts = JSON.parse(savedAccounts);
 
-    // Đổi vai trò trong dữ liệu mẫu cũ để giữ nguyên số lượng từng nhóm.
     defaultAccounts.forEach((item, index) => {
         const old = accounts[index];
         if (old && old.role !== item.role) {
